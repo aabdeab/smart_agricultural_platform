@@ -1,0 +1,729 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+
+% Configuration de la page
+\geometry{margin=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Smart Agricultural Platform}
+\lhead{Rapport de Projet}
+\rfoot{Page \thepage}
+
+% Configuration des couleurs
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% Style pour le code
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+% Hyperlinks
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
+
+\begin{document}
+
+% Page de titre
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries Smart Agricultural Platform\par}
+    \vspace{1cm}
+    {\Large Plateforme Agricole Intelligente\par}
+    \vspace{2cm}
+    
+    {\Large\itshape Rapport de Projet\par}
+    \vspace{3cm}
+    
+    {\large Système de gestion et de surveillance agricole basé sur l'IA\par}
+    \vspace{2cm}
+    
+    {\large Version 1.0.0\par}
+    \vspace{1cm}
+    
+    {\large\today\par}
+    
+    \vfill
+    
+    {\large Technologies utilisées:\par}
+    \vspace{0.5cm}
+    {\normalsize FastAPI • Python • React • SQLAlchemy • JWT • IA\par}
+\end{titlepage}
+
+% Table des matières
+\tableofcontents
+\newpage
+
+% Résumé Exécutif
+\section{Résumé Exécutif}
+
+La \textbf{Smart Agricultural Platform} est une solution complète de gestion et de surveillance agricole intelligente qui combine l'intelligence artificielle, l'Internet des Objets (IoT) et l'analyse de données pour optimiser les opérations agricoles modernes.
+
+\subsection{Contexte}
+
+L'agriculture moderne fait face à de nombreux défis : optimisation des ressources en eau, surveillance constante des cultures, prévision des conditions météorologiques et prise de décisions basées sur les données. Notre plateforme répond à ces besoins en offrant une solution technologique intégrée.
+
+\subsection{Objectifs Principaux}
+
+\begin{itemize}
+    \item Surveillance en temps réel des paramètres environnementaux
+    \item Automatisation intelligente des systèmes d'irrigation
+    \item Gestion centralisée des cultures et des capteurs
+    \item Analyse prédictive pour optimiser les rendements
+    \item Système d'alertes proactif pour prévenir les problèmes
+\end{itemize}
+
+\section{Architecture du Système}
+
+\subsection{Vue d'Ensemble}
+
+Le système est construit selon une architecture moderne à trois niveaux :
+
+\begin{enumerate}
+    \item \textbf{Couche Présentation} : Interfaces utilisateur (Streamlit et React)
+    \item \textbf{Couche Métier} : API REST avec FastAPI et moteur de décision IA
+    \item \textbf{Couche Données} : Base de données relationnelle SQLite/PostgreSQL
+\end{enumerate}
+
+\subsection{Structure du Projet}
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=Arborescence du Projet]
+\begin{verbatim}
+SmartPlateform/
+├── backend/                # API Backend (FastAPI)
+│   ├── main.py            # Point d'entrée
+│   ├── decision_logic.py  # Moteur IA
+│   ├── auth/              # Authentification
+│   ├── database/          # Modèles et ORM
+│   ├── routes/            # Endpoints API
+│   ├── schemas/           # Validation Pydantic
+│   └── middleware/        # Middlewares
+├── frontend/              # Interface Streamlit
+│   └── app.py
+├── client/                # Frontend React
+└── server/                # Serveur Node.js
+\end{verbatim}
+\end{tcolorbox}
+
+\subsection{Stack Technologique}
+
+\subsubsection{Backend}
+
+\begin{itemize}
+    \item \textbf{FastAPI} : Framework web Python moderne et performant
+    \item \textbf{SQLAlchemy} : ORM pour la gestion de base de données
+    \item \textbf{Pydantic} : Validation et sérialisation de données
+    \item \textbf{JWT} : Authentification stateless sécurisée
+    \item \textbf{bcrypt} : Hachage cryptographique des mots de passe
+    \item \textbf{Uvicorn} : Serveur ASGI haute performance
+\end{itemize}
+
+\subsubsection{Frontend}
+
+\begin{itemize}
+    \item \textbf{Streamlit} : Interface web interactive en Python
+    \item \textbf{React} : Bibliothèque JavaScript pour interfaces utilisateur
+    \item \textbf{Plotly} : Visualisations de données interactives
+    \item \textbf{Pandas} : Manipulation et analyse de données
+\end{itemize}
+
+\section{Fonctionnalités}
+
+\subsection{Gestion des Utilisateurs}
+
+\subsubsection{Authentification Sécurisée}
+
+Le système implémente une authentification robuste basée sur JWT (JSON Web Tokens) :
+
+\begin{itemize}
+    \item Inscription avec validation des données
+    \item Connexion avec tokens d'accès expirables (30 minutes)
+    \item Hachage bcrypt pour les mots de passe
+    \item Gestion des rôles : Administrateur, Utilisateur, Observateur
+\end{itemize}
+
+\subsubsection{Gestion de Profil}
+
+Les utilisateurs peuvent gérer leurs informations personnelles, modifier leurs mots de passe et visualiser leur activité.
+
+\subsection{Surveillance des Capteurs}
+
+\subsubsection{Types de Capteurs Supportés}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Type} & \textbf{Mesure} & \textbf{Unité} \\
+\hline
+Température & Température ambiante & °C \\
+Humidité & Humidité de l'air & \% \\
+Humidité du sol & Teneur en eau du sol & \% \\
+pH & Acidité du sol & pH \\
+Luminosité & Intensité lumineuse & Lux \\
+\hline
+\end{tabular}
+\caption{Types de capteurs supportés}
+\end{table}
+
+\subsubsection{Fonctionnalités de Surveillance}
+
+\begin{itemize}
+    \item Enregistrement et gestion des capteurs
+    \item Lecture en temps réel des données
+    \item Historique complet avec horodatage
+    \item Visualisations graphiques des tendances
+    \item Statut des capteurs (Actif, Inactif, Maintenance)
+\end{itemize}
+
+\subsection{Moteur de Décision Intelligent}
+
+Le cœur de la plateforme est son moteur de décision basé sur l'IA qui analyse les données des capteurs pour fournir des recommandations automatisées.
+
+\subsubsection{Évaluation de l'Irrigation}
+
+Le système analyse trois paramètres principaux :
+
+\begin{enumerate}
+    \item \textbf{Humidité du sol} : Plage optimale 60-80\%
+    \item \textbf{Température ambiante} : Plage optimale 18-28°C
+    \item \textbf{Humidité de l'air} : Plage optimale 50-70\%
+\end{enumerate}
+
+\subsubsection{Niveaux d'Urgence et Actions}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Urgence} & \textbf{Condition} & \textbf{Action} & \textbf{Eau (L)} \\
+\hline
+Critique & Humidité < 30\% & Irriguer immédiatement & 150 \\
+Élevée & Humidité < 60\% & Irriguer bientôt & 100 \\
+Moyenne & Humidité > 90\% & Arrêter irrigation & 0 \\
+Normale & 60-80\% & Surveillance & Variable \\
+\hline
+\end{tabular}
+\caption{Matrice de décision d'irrigation}
+\end{table}
+
+\subsubsection{Ajustements Dynamiques}
+
+Le moteur effectue des ajustements basés sur les conditions :
+
+\begin{itemize}
+    \item \textbf{Température élevée (>30°C)} : +20L d'eau
+    \item \textbf{Température basse (<15°C)} : -10L d'eau
+    \item \textbf{Humidité air faible (<40\%)} : +10L d'eau
+    \item \textbf{Humidité air élevée (>80\%)} : -15L d'eau
+\end{itemize}
+
+\subsection{Système d'Irrigation Automatisé}
+
+\subsubsection{Planification}
+
+\begin{itemize}
+    \item Planifications personnalisables (quotidien, hebdomadaire, personnalisé)
+    \item Configuration de durée et quantité d'eau
+    \item Activation/désactivation à distance
+    \item Association avec des cultures spécifiques
+\end{itemize}
+
+\subsubsection{Exécution et Journalisation}
+
+Chaque session d'irrigation est enregistrée avec :
+\begin{itemize}
+    \item Heure de début et de fin
+    \item Quantité d'eau utilisée
+    \item Statut (Complété, Échoué, En cours)
+    \item Notes et observations
+\end{itemize}
+
+\subsection{Gestion des Cultures}
+
+\subsubsection{Informations de Culture}
+
+Pour chaque culture, le système stocke :
+
+\begin{itemize}
+    \item Nom et variété
+    \item Date de plantation
+    \item Date de récolte prévue
+    \item Superficie (en hectares)
+    \item Statut (Planté, En croissance, Récolté)
+    \item Notes et observations
+\end{itemize}
+
+\subsubsection{Suivi du Cycle de Vie}
+
+Le système permet de suivre l'évolution des cultures du semis à la récolte, avec calcul automatique des jours restants.
+
+\subsection{Système d'Alertes}
+
+\subsubsection{Types d'Alertes}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Type} & \textbf{Sévérité} & \textbf{Source} \\
+\hline
+Critique & Critique & Capteur \\
+Avertissement & Élevée & Capteur \\
+Info & Moyenne & Système \\
+Succès & Faible & Irrigation \\
+\hline
+\end{tabular}
+\caption{Classification des alertes}
+\end{table}
+
+\subsubsection{Gestion des Alertes}
+
+\begin{itemize}
+    \item Création automatique basée sur les seuils
+    \item Notifications en temps réel
+    \item Marquage lu/non lu
+    \item Résolution avec horodatage
+    \item Historique complet
+\end{itemize}
+
+\subsection{Analytics et Rapports}
+
+\subsubsection{Tableau de Bord}
+
+Le tableau de bord principal affiche :
+
+\begin{itemize}
+    \item Nombre total de capteurs et capteurs actifs
+    \item Nombre de cultures en cours
+    \item Alertes totales et non lues
+    \item Données des dernières 24 heures
+    \item Graphiques de tendances
+\end{itemize}
+
+\subsubsection{Visualisations}
+
+Graphiques interactifs avec Plotly :
+\begin{itemize}
+    \item Évolution temporelle des mesures
+    \item Comparaisons multi-capteurs
+    \item Historique d'irrigation
+    \item Distribution des alertes
+\end{itemize}
+
+\section{Sécurité}
+
+\subsection{Authentification et Autorisation}
+
+\subsubsection{JWT (JSON Web Tokens)}
+
+\begin{itemize}
+    \item Authentification stateless
+    \item Tokens avec expiration configurable (30 minutes par défaut)
+    \item Signature cryptographique avec secret key
+    \item Algorithme HS256
+\end{itemize}
+
+\subsubsection{Gestion des Mots de Passe}
+
+\begin{lstlisting}[language=Python, caption=Hachage bcrypt avec gestion de la longueur]
+def get_password_hash(password: str) -> str:
+    """Hash password avec bcrypt"""
+    # Truncate automatique a 72 bytes pour bcrypt
+    return pwd_context.hash(password)
+\end{lstlisting}
+
+\subsection{Protection des Données}
+
+\begin{itemize}
+    \item Chiffrement bcrypt pour mots de passe (coût=12 rounds)
+    \item Salage unique pour chaque mot de passe
+    \item Validation stricte des entrées avec Pydantic
+    \item Protection contre les injections SQL (ORM)
+    \item CORS configuré pour origines autorisées
+\end{itemize}
+
+\subsection{Contrôle d'Accès}
+
+\subsubsection{Rôles et Permissions}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Fonctionnalité} & \textbf{Admin} & \textbf{User} & \textbf{Viewer} \\
+\hline
+Lecture des données & \checkmark & \checkmark & \checkmark \\
+Création de capteurs & \checkmark & \checkmark & \\
+Modification des cultures & \checkmark & \checkmark & \\
+Gestion des utilisateurs & \checkmark & & \\
+Configuration système & \checkmark & & \\
+\hline
+\end{tabular}
+\caption{Matrice de permissions}
+\end{table}
+
+\section{API REST}
+
+\subsection{Endpoints Principaux}
+
+\subsubsection{Authentification}
+
+\begin{lstlisting}[language=bash]
+POST /api/auth/register    # Inscription
+POST /api/auth/login       # Connexion (retourne JWT)
+\end{lstlisting}
+
+\subsubsection{Capteurs}
+
+\begin{lstlisting}[language=bash]
+GET    /api/sensors           # Liste des capteurs
+POST   /api/sensors           # Creer un capteur
+GET    /api/sensors/{id}      # Details d'un capteur
+PUT    /api/sensors/{id}      # Mettre a jour
+DELETE /api/sensors/{id}      # Supprimer
+POST   /api/sensors/{id}/data # Ajouter des donnees
+\end{lstlisting}
+
+\subsubsection{Cultures}
+
+\begin{lstlisting}[language=bash]
+GET    /api/crops         # Liste des cultures
+POST   /api/crops         # Creer une culture
+GET    /api/crops/{id}    # Details
+PUT    /api/crops/{id}    # Mettre a jour
+DELETE /api/crops/{id}    # Supprimer
+\end{lstlisting}
+
+\subsubsection{Irrigation}
+
+\begin{lstlisting}[language=bash]
+GET    /api/irrigation/schedules       # Planifications
+POST   /api/irrigation/schedules       # Creer
+PUT    /api/irrigation/schedules/{id}  # Modifier
+DELETE /api/irrigation/schedules/{id}  # Supprimer
+GET    /api/irrigation/logs            # Historique
+\end{lstlisting}
+
+\subsection{Documentation Interactive}
+
+L'API dispose d'une documentation Swagger UI automatique accessible à l'URL :
+\texttt{http://localhost:8001/docs}
+
+\section{Modèle de Données}
+
+\subsection{Schéma Relationnel}
+
+\subsubsection{Table User}
+
+\begin{lstlisting}[language=SQL]
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY,
+    email VARCHAR UNIQUE NOT NULL,
+    username VARCHAR UNIQUE NOT NULL,
+    full_name VARCHAR,
+    hashed_password VARCHAR NOT NULL,
+    role VARCHAR DEFAULT 'user',
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at DATETIME,
+    updated_at DATETIME
+);
+\end{lstlisting}
+
+\subsubsection{Table Sensor}
+
+\begin{lstlisting}[language=SQL]
+CREATE TABLE sensors (
+    id INTEGER PRIMARY KEY,
+    name VARCHAR NOT NULL,
+    type VARCHAR NOT NULL,
+    location VARCHAR,
+    status VARCHAR DEFAULT 'active',
+    user_id INTEGER,
+    created_at DATETIME,
+    updated_at DATETIME,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+\end{lstlisting}
+
+\subsubsection{Table SensorData}
+
+\begin{lstlisting}[language=SQL]
+CREATE TABLE sensor_data (
+    id INTEGER PRIMARY KEY,
+    sensor_id INTEGER NOT NULL,
+    value FLOAT NOT NULL,
+    unit VARCHAR,
+    timestamp DATETIME,
+    FOREIGN KEY (sensor_id) REFERENCES sensors(id)
+);
+\end{lstlisting}
+
+\subsection{Relations}
+
+\begin{itemize}
+    \item Un \textbf{User} peut avoir plusieurs \textbf{Sensors} (1:N)
+    \item Un \textbf{User} peut avoir plusieurs \textbf{Crops} (1:N)
+    \item Un \textbf{Sensor} peut avoir plusieurs \textbf{SensorData} (1:N)
+    \item Un \textbf{Crop} peut avoir plusieurs \textbf{IrrigationSchedules} (1:N)
+    \item Un \textbf{IrrigationSchedule} peut avoir plusieurs \textbf{IrrigationLogs} (1:N)
+\end{itemize}
+
+\section{Installation et Déploiement}
+
+\subsection{Prérequis}
+
+\begin{itemize}
+    \item Python 3.12 ou supérieur
+    \item pip (gestionnaire de paquets Python)
+    \item Node.js 18+ (pour frontend React)
+    \item Git
+\end{itemize}
+
+\subsection{Installation}
+
+\subsubsection{Étape 1 : Clonage du projet}
+
+\begin{lstlisting}[language=bash]
+git clone <repository-url>
+cd SmartPlateform
+\end{lstlisting}
+
+\subsubsection{Étape 2 : Environnement virtuel}
+
+\begin{lstlisting}[language=bash]
+python -m venv venv
+venv\Scripts\activate  # Windows
+# source venv/bin/activate  # Linux/Mac
+\end{lstlisting}
+
+\subsubsection{Étape 3 : Dépendances}
+
+\begin{lstlisting}[language=bash]
+pip install -r requirements.txt
+\end{lstlisting}
+
+\subsubsection{Étape 4 : Configuration}
+
+Créer le fichier \texttt{backend/.env} :
+
+\begin{lstlisting}[language=bash]
+BACKEND_HOST=0.0.0.0
+BACKEND_PORT=8001
+SECRET_KEY=votre-cle-secrete-tres-longue
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+DATABASE_URL=sqlite:///./smart_agriculture.db
+ALLOWED_ORIGINS=http://localhost:8501
+\end{lstlisting}
+
+\subsection{Démarrage}
+
+\subsubsection{Backend}
+
+\begin{lstlisting}[language=bash]
+cd backend
+uvicorn main:app --reload --port 8001
+\end{lstlisting}
+
+\subsubsection{Frontend Streamlit}
+
+\begin{lstlisting}[language=bash]
+streamlit run frontend/app.py
+\end{lstlisting}
+
+\subsection{Accès}
+
+\begin{itemize}
+    \item Backend API : \url{http://localhost:8001}
+    \item Documentation : \url{http://localhost:8001/docs}
+    \item Frontend : \url{http://localhost:8501}
+\end{itemize}
+
+\section{Tests et Validation}
+
+\subsection{Comptes de Démonstration}
+
+\subsubsection{Administrateur}
+\begin{itemize}
+    \item Nom d'utilisateur : \texttt{admin}
+    \item Mot de passe : \texttt{admin123}
+    \item Email : \texttt{admin@smartagri.com}
+\end{itemize}
+
+\subsubsection{Utilisateur Demo}
+\begin{itemize}
+    \item Nom d'utilisateur : \texttt{demo}
+    \item Mot de passe : \texttt{demo123}
+    \item Email : \texttt{demo@smartagri.com}
+\end{itemize}
+
+\subsection{Données de Test}
+
+Le système initialise automatiquement :
+\begin{itemize}
+    \item 5 capteurs préconfigurés
+    \item 3 cultures d'exemple
+    \item Alertes de démonstration
+    \item Historique de données simulées
+\end{itemize}
+
+\section{Performance et Scalabilité}
+
+\subsection{Optimisations Actuelles}
+
+\begin{itemize}
+    \item Utilisation d'index sur colonnes fréquemment recherchées
+    \item Pagination des résultats API
+    \item Chargement lazy des relations SQLAlchemy
+    \item Serveur ASGI asynchrone (Uvicorn)
+\end{itemize}
+
+\subsection{Scalabilité Horizontale}
+
+Pour gérer une charge croissante :
+
+\begin{itemize}
+    \item Migration vers PostgreSQL/MySQL
+    \item Mise en place de cache Redis
+    \item Load balancing avec Nginx
+    \item Containerisation Docker
+    \item Déploiement Kubernetes
+\end{itemize}
+
+\section{Évolutions Futures}
+
+\subsection{Court Terme (3-6 mois)}
+
+\begin{itemize}
+    \item Application mobile React Native
+    \item Notifications push temps réel
+    \item Export de rapports PDF
+    \item Intégration MQTT pour IoT
+    \item Support multi-langues complet
+\end{itemize}
+
+\subsection{Moyen Terme (6-12 mois)}
+
+\begin{itemize}
+    \item Machine Learning pour prédictions avancées
+    \item Cartographie GPS des champs
+    \item Intégration drone agricole
+    \item API publique pour intégrations tierces
+    \item Support multi-fermes
+\end{itemize}
+
+\subsection{Long Terme (12+ mois)}
+
+\begin{itemize}
+    \item Plateforme cloud complète (AWS/Azure)
+    \item IA conversationnelle pour assistance
+    \item Blockchain pour traçabilité
+    \item Marketplace de services agricoles
+    \item Analyse satellite pour grandes exploitations
+\end{itemize}
+
+\section{Conclusion}
+
+\subsection{Réalisations}
+
+La Smart Agricultural Platform représente une solution complète et moderne pour la gestion agricole intelligente. Les principales réalisations incluent :
+
+\begin{itemize}
+    \item Architecture robuste et scalable
+    \item Moteur de décision IA fonctionnel
+    \item API REST complète et documentée
+    \item Interface utilisateur intuitive
+    \item Sécurité renforcée
+    \item Base de code maintenable
+\end{itemize}
+
+\subsection{Impact Attendu}
+
+Cette plateforme vise à :
+
+\begin{itemize}
+    \item Réduire la consommation d'eau de 30-40\%
+    \item Augmenter les rendements de 15-25\%
+    \item Diminuer l'utilisation d'engrais de 20\%
+    \item Automatiser 70\% des tâches de surveillance
+    \item Prévenir 80\% des problèmes avant leur aggravation
+\end{itemize}
+
+\subsection{Perspectives}
+
+L'agriculture de précision et l'IA représentent l'avenir de l'agriculture durable. Cette plateforme pose les bases d'un écosystème numérique agricole complet, contribuant à une agriculture plus efficace, plus rentable et plus respectueuse de l'environnement.
+
+\section*{Annexes}
+
+\subsection*{A. Technologies Détaillées}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Catégorie} & \textbf{Technologie} & \textbf{Version} \\
+\hline
+Framework Backend & FastAPI & 0.109.0 \\
+Serveur ASGI & Uvicorn & 0.27.0 \\
+ORM & SQLAlchemy & 2.0.25 \\
+Authentification & python-jose & 3.3.0 \\
+Hachage & bcrypt & 3.2.2 \\
+Validation & Pydantic & 2.5.3 \\
+Frontend & Streamlit & 1.31.0 \\
+Visualisation & Plotly & 5.18.0 \\
+Analyse & Pandas & 2.2.0 \\
+\hline
+\end{tabular}
+\caption{Stack technologique détaillé}
+\end{table}
+
+\subsection*{B. Références}
+
+\begin{itemize}
+    \item FastAPI Documentation : \url{https://fastapi.tiangolo.com}
+    \item SQLAlchemy Documentation : \url{https://www.sqlalchemy.org}
+    \item Streamlit Documentation : \url{https://docs.streamlit.io}
+    \item JWT RFC 7519 : \url{https://tools.ietf.org/html/rfc7519}
+\end{itemize}
+
+\end{document}
